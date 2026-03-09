@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Secret Love Door ❤️</title>
+
+<style>
+
+/* BODY */
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+overflow:hidden;
+perspective:1000px;
+}
+
+/* FALLING ROSES */
+.rose{
+position:absolute;
+top:-10px;
+font-size:22px;
+animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh) rotate(0deg);}
+100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* HEART EXPLOSION */
+.heart{
+position:absolute;
+font-size:20px;
+animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+0%{opacity:1;transform:scale(0);}
+100%{opacity:0;transform:scale(3) translateY(-80px);}
+}
+
+/* CONTAINER */
+.container{
+width:90%;
+max-width:400px;
+}
+
+/* 3D DOORS */
+.door{
+background:linear-gradient(145deg,#ffffff,#ffd6e0);
+color:#ff4d6d;
+padding:40px;
+border-radius:15px;
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+transform-origin:left;
+transform-style:preserve-3d;
+transition:transform 1s ease;
+position:relative;
+}
+
+/* 3D DOOR OPENING */
+.open{
+transform:perspective(800px) rotateY(-100deg);
+}
+
+/* DOOR HANDLE */
+.handle{
+width:15px;
+height:15px;
+background:gold;
+border-radius:50%;
+position:absolute;
+right:15px;
+top:50%;
+transform:translateY(-50%);
+box-shadow:0 0 10px rgba(0,0,0,0.5);
+}
+
+/* INPUT & BUTTON */
+input{
+padding:12px;
+width:80%;
+border:none;
+border-radius:10px;
+margin-top:10px;
+font-size:16px;
+}
+
+button{
+margin-top:15px;
+padding:10px 25px;
+border:none;
+border-radius:10px;
+background:#ff4d6d;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff1f4b;
+}
+
+/* LOVE LETTER */
+#loveLetter{
+display:none;
+}
+
+/* GLOWING LOVE TEXT */
+#loveGlow{
+display:none;
+font-size:40px;
+margin-top:20px;
+color:white;
+text-shadow:
+0 0 10px #fff,
+0 0 20px #ff4d6d,
+0 0 30px #ff4d6d,
+0 0 40px #ff4d6d;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+/* NAME REVEAL */
+#nameReveal{
+display:none;
+margin-top:20px;
+animation:fadeIn 3s ease;
+}
+
+#nameReveal h1{
+font-size:45px;
+color:white;
+text-shadow:
+0 0 10px #fff,
+0 0 20px #ff4d6d,
+0 0 30px #ff4d6d;
+}
+
+#nameReveal p{
+font-size:18px;
+margin-top:10px;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:scale(0.8);}
+to{opacity:1; transform:scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- FIRST DOOR -->
+<div id="door1" class="door">
+<div class="handle"></div>
+<h2>🔐 First Door</h2>
+<p>Enter your boyfriend's name</p>
+<input type="text" id="boyName">
+<br>
+<button onclick="openDoor1()">Unlock</button>
+</div>
+
+<!-- SECOND DOOR -->
+<div id="door2" class="door" style="display:none;">
+<div class="handle"></div>
+<h2>🔐 Second Door</h2>
+<p>Enter your name</p>
+<input type="text" id="girlName">
+<br>
+<button onclick="openDoor2()">Unlock</button>
+</div>
+
+<!-- LOVE LETTER -->
+<div id="loveLetter" class="door">
+<h2>💌 A Message For You</h2>
+<p id="letter"></p>
+</div>
+
+<!-- GLOWING LOVE TEXT -->
+<h1 id="loveGlow">I LOVE YOU MUNAZA ❤️</h1>
+
+<!-- NAME REVEAL -->
+<div id="nameReveal">
+<h1>Munaza ❤️ Asad</h1>
+<p>Two hearts, one beautiful love story</p>
+</div>
+
+</div>
+
+<script>
+
+/* CORRECT NAMES */
+let boyfriend="MR.ASAD"
+let girlfriend="MUNAZA JADOON"
+
+/* FIRST DOOR */
+function openDoor1(){
+let input=document.getElementById("boyName").value.toUpperCase()
+if(input===boyfriend){
+explodeHearts()
+let door=document.getElementById("door1")
+door.classList.add("open")
+setTimeout(()=>{
+door.style.display="none"
+document.getElementById("door2").style.display="block"
+},1000)
+}else{
+alert("Wrong key ❤️")
+}
+}
+
+/* SECOND DOOR */
+function openDoor2(){
+let input=document.getElementById("girlName").value.toUpperCase()
+if(input===girlfriend){
+explodeHearts()
+let door=document.getElementById("door2")
+door.classList.add("open")
+setTimeout(()=>{
+door.style.display="none"
+document.getElementById("loveLetter").style.display="block"
+typeLetter()
+document.getElementById("loveGlow").style.display="block"
+},1000)
+}else{
+alert("Wrong key ❤️")
+}
+}
+
+/* TYPING LOVE LETTER */
+let text=`My Dearest Munaza Jadoon,
+
+From the moment you entered my life,
+everything changed in the most beautiful way.
+
+Before you, the world felt ordinary.
+But with you, every moment feels special.
+
+Your smile lights up my darkest days.
+Your voice is my favorite sound.
+Your love is the greatest gift my heart has ever known.
+
+Munaza, you are not just someone I love —
+you are the reason my heart feels complete.
+
+No matter where life takes us,
+I promise to stand beside you,
+protect your heart,
+and love you more with every passing day.
+
+Forever yours,
+Mr. Asad ❤️`
+
+let i=0
+function typeLetter(){
+let speed=40
+function typing(){
+if(i<text.length){
+document.getElementById("letter").innerHTML+=text.charAt(i)
+i++
+setTimeout(typing,speed)
+}else{
+setTimeout(()=>{
+document.getElementById("nameReveal").style.display="block"
+},2000)
+}
+}
+typing()
+}
+
+/* HEART EXPLOSION */
+function explodeHearts(){
+for(let i=0;i<20;i++){
+let heart=document.createElement("div")
+heart.className="heart"
+heart.innerHTML="❤️"
+heart.style.left=Math.random()*100+"vw"
+heart.style.top=Math.random()*100+"vh"
+document.body.appendChild(heart)
+setTimeout(()=>{heart.remove()},1000)
+}
+}
+
+/* FALLING ROSES */
+function createRose(){
+let rose=document.createElement("div")
+rose.className="rose"
+rose.innerHTML="🌹"
+rose.style.left=Math.random()*100+"vw"
+document.body.appendChild(rose)
+setTimeout(()=>{rose.remove()},6000)
+}
+setInterval(createRose,500)
+
+</script>
+
+</body>
+</html>
